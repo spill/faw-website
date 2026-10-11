@@ -2,306 +2,101 @@
 const mobileMenuToggle = document.getElementById('mobileMenuToggle');
 const navMenu = document.getElementById('navMenu');
 
-if (mobileMenuToggle) {
+if (mobileMenuToggle && navMenu) {
+    const setMenu = (open) => {
+        navMenu.classList.toggle('active', open);
+        mobileMenuToggle.setAttribute('aria-expanded', String(open));
+        mobileMenuToggle.textContent = open ? 'Close' : 'Menu';
+    };
+
     mobileMenuToggle.addEventListener('click', () => {
-        navMenu.classList.toggle('active');
-        mobileMenuToggle.classList.toggle('active');
+        setMenu(!navMenu.classList.contains('active'));
     });
 
     // Close menu when clicking on a link
-    const navLinks = document.querySelectorAll('.nav-menu a');
-    navLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            navMenu.classList.remove('active');
-            mobileMenuToggle.classList.remove('active');
-        });
+    navMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => setMenu(false));
     });
 
-    // Close menu when clicking outside
+    // Close menu when clicking outside or pressing Escape
     document.addEventListener('click', (e) => {
         if (!navMenu.contains(e.target) && !mobileMenuToggle.contains(e.target)) {
-            navMenu.classList.remove('active');
-            mobileMenuToggle.classList.remove('active');
+            setMenu(false);
         }
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setMenu(false);
     });
 }
 
-// Smooth Scrolling
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-        }
-    });
-});
+// Shop hours: Monday - Friday, 8:00 AM - 6:00 PM Pacific
+const OPEN_HOUR = 8;
+const CLOSE_HOUR = 18;
 
-// Navbar Scroll Effect with Glassmorphism
-let lastScroll = 0;
-const navbar = document.querySelector('.navbar');
+function shopTime() {
+    const parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/Los_Angeles',
+        weekday: 'short',
+        hour: 'numeric',
+        hour12: false
+    }).formatToParts(new Date());
+    const get = (type) => parts.find(p => p.type === type).value;
+    const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
+    return { day, hour: parseInt(get('hour'), 10) % 24 };
+}
 
-window.addEventListener('scroll', () => {
-    const currentScroll = window.pageYOffset;
+try {
+    const { day, hour } = shopTime();
+    const weekday = day >= 1 && day <= 5;
+    const isOpen = weekday && hour >= OPEN_HOUR && hour < CLOSE_HOUR;
 
-    if (currentScroll > 100) {
-        navbar.classList.add('scrolled');
-        navbar.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)';
+    let label;
+    if (isOpen) {
+        label = 'Open until 6 PM';
+    } else if (weekday && hour < OPEN_HOUR) {
+        label = 'Closed. Opens 8 AM today';
+    } else if (day >= 1 && day <= 4) {
+        label = 'Closed. Opens 8 AM tomorrow';
     } else {
-        navbar.classList.remove('scrolled');
-        navbar.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+        label = 'Closed. Opens Monday 8 AM';
     }
 
-    lastScroll = currentScroll;
-});
-
-// Form Submission Handler
-const contactForm = document.getElementById('contactForm');
-if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        
-        // Get form data
-        const formData = new FormData(contactForm);
-        const data = Object.fromEntries(formData);
-        
-        // Here you would typically send the data to a server
-        // For now, we'll just show an alert
-        alert('Thank you for your message! We will get back to you shortly.');
-        
-        // Reset form
-        contactForm.reset();
+    document.querySelectorAll('[data-open-status]').forEach(el => {
+        el.classList.add(isOpen ? 'is-open' : 'is-closed');
+        el.textContent = label;
     });
+
+    // Highlight today in the hours table
+    const todayRow = document.querySelector(`tr[data-day="${day}"]`);
+    if (todayRow) todayRow.classList.add('today');
+} catch (e) {
+    // Leave the static hours text in place
 }
 
-// Intersection Observer for Animations
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-};
+// Services page: mark the category currently in view
+const subnavLinks = document.querySelectorAll('.subnav a');
+if (subnavLinks.length && 'IntersectionObserver' in window) {
+    const byId = {};
+    subnavLinks.forEach(link => { byId[link.getAttribute('href').slice(1)] = link; });
 
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
-        }
-    });
-}, observerOptions);
+    const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                subnavLinks.forEach(link => link.classList.remove('current'));
+                const link = byId[entry.target.id];
+                link.classList.add('current');
+                link.parentElement.scrollLeft = link.offsetLeft - 20;
+            }
+        });
+    }, { rootMargin: '-35% 0px -60% 0px' });
 
-// Animate elements on scroll
-document.addEventListener('DOMContentLoaded', () => {
-    const animateElements = document.querySelectorAll('.feature-card, .service-card, .testimonial-card');
-    
-    animateElements.forEach(el => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(30px)';
-        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-        observer.observe(el);
+    Object.keys(byId).forEach(id => {
+        const section = document.getElementById(id);
+        if (section) sectionObserver.observe(section);
     });
-});
+}
 
 // Current year in footer
-const currentYear = new Date().getFullYear();
-const yearElements = document.querySelectorAll('.current-year');
-yearElements.forEach(el => {
-    el.textContent = currentYear;
-});
-
-// ========================================
-// PREMIUM UI ENHANCEMENTS
-// ========================================
-
-// Animated Number Counter for Stats
-function animateNumber(element) {
-    const target = parseInt(element.textContent.replace(/\D/g, ''));
-    const suffix = element.textContent.replace(/[0-9]/g, '');
-    const duration = 2000;
-    const increment = target / (duration / 16);
-    let current = 0;
-
-    const timer = setInterval(() => {
-        current += increment;
-        if (current >= target) {
-            element.textContent = target + suffix;
-            clearInterval(timer);
-        } else {
-            element.textContent = Math.floor(current) + suffix;
-        }
-    }, 16);
-}
-
-// Intersection Observer for Number Animation
-const numberObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting && !entry.target.classList.contains('animated')) {
-            entry.target.classList.add('animated');
-            animateNumber(entry.target);
-        }
-    });
-}, { threshold: 0.5 });
-
-// Observe all stat numbers
-document.addEventListener('DOMContentLoaded', () => {
-    const statNumbers = document.querySelectorAll('.stat-number');
-    statNumbers.forEach(num => numberObserver.observe(num));
-});
-
-// Button Ripple Effect
-document.addEventListener('click', function(e) {
-    if (e.target.matches('.btn')) {
-        const button = e.target;
-        const ripple = document.createElement('span');
-        const rect = button.getBoundingClientRect();
-        const size = Math.max(rect.width, rect.height);
-        const x = e.clientX - rect.left - size / 2;
-        const y = e.clientY - rect.top - size / 2;
-
-        ripple.style.width = ripple.style.height = size + 'px';
-        ripple.style.left = x + 'px';
-        ripple.style.top = y + 'px';
-        ripple.classList.add('ripple-effect');
-
-        button.appendChild(ripple);
-
-        setTimeout(() => ripple.remove(), 600);
-    }
-});
-
-// Add ripple effect styles dynamically if not already in CSS
-if (!document.querySelector('style#ripple-styles')) {
-    const rippleStyles = document.createElement('style');
-    rippleStyles.id = 'ripple-styles';
-    rippleStyles.textContent = `
-        .btn {
-            position: relative;
-            overflow: hidden;
-        }
-        .ripple-effect {
-            position: absolute;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.5);
-            transform: scale(0);
-            animation: ripple 0.6s ease-out;
-            pointer-events: none;
-        }
-        @keyframes ripple {
-            to {
-                transform: scale(4);
-                opacity: 0;
-            }
-        }
-    `;
-    document.head.appendChild(rippleStyles);
-}
-
-// Parallax Effect for Hero Section
-window.addEventListener('scroll', () => {
-    const scrolled = window.pageYOffset;
-    const hero = document.querySelector('.hero');
-    if (hero) {
-        hero.style.transform = `translateY(${scrolled * 0.5}px)`;
-    }
-});
-
-// Enhanced Card Hover Effects with 3D Tilt
-document.querySelectorAll('.service-card, .feature-card').forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-
-        const rotateX = (y - centerY) / 10;
-        const rotateY = (centerX - x) / 10;
-
-        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px) scale(1.02)`;
-    });
-
-    card.addEventListener('mouseleave', () => {
-        card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0) scale(1)';
-    });
-});
-
-// Smooth Reveal on Scroll - Triggers earlier for faster appearance
-const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('revealed');
-        }
-    });
-}, {
-    threshold: 0.05,  // Lower threshold = triggers sooner
-    rootMargin: '0px 0px -50px 0px'  // Less margin = triggers sooner
-});
-
-// Add reveal animation styles - Faster animations
-if (!document.querySelector('style#reveal-styles')) {
-    const revealStyles = document.createElement('style');
-    revealStyles.id = 'reveal-styles';
-    revealStyles.textContent = `
-        .reveal-element {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .reveal-element.revealed {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    `;
-    document.head.appendChild(revealStyles);
-}
-
-// Apply reveal effect to elements - Faster delays
-document.addEventListener('DOMContentLoaded', () => {
-    const revealElements = document.querySelectorAll(
-        '.service-card, .testimonial-card, .trust-badge, .faq-item, .info-item'
-    );
-    revealElements.forEach((el, index) => {
-        el.classList.add('reveal-element');
-        // Much faster delay - only 0.03s between elements
-        el.style.transitionDelay = `${index * 0.03}s`;
-        revealObserver.observe(el);
-    });
-});
-
-// Loading state removed - page loads instantly now
-
-// Enhanced Info Icon Animations
-document.querySelectorAll('.info-item').forEach(item => {
-    item.addEventListener('mouseenter', () => {
-        const icon = item.querySelector('.info-icon svg');
-        if (icon) {
-            icon.style.transform = 'rotate(360deg) scale(1.2)';
-            icon.style.color = getComputedStyle(document.documentElement)
-                .getPropertyValue('--accent-green');
-        }
-    });
-
-    item.addEventListener('mouseleave', () => {
-        const icon = item.querySelector('.info-icon svg');
-        if (icon) {
-            icon.style.transform = 'rotate(0deg) scale(1)';
-            icon.style.color = '';
-        }
-    });
-});
-
-// Add Active State to Current Page in Navigation
-document.addEventListener('DOMContentLoaded', () => {
-    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-    const navLinks = document.querySelectorAll('.nav-menu a');
-
-    navLinks.forEach(link => {
-        const href = link.getAttribute('href');
-        if (href === currentPage || (currentPage === '' && href === 'index.html')) {
-            link.classList.add('active');
-        }
-    });
+document.querySelectorAll('.current-year').forEach(el => {
+    el.textContent = new Date().getFullYear();
 });

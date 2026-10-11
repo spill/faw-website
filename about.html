@@ -4,32 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About Us - Fremont Auto Works</title>
-    <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <!-- Navigation -->
     <nav class="navbar">
         <div class="container">
             <div class="nav-wrapper">
-                <div class="logo">
-                    <h2>Fremont Auto Works</h2>
-                </div>
-                <button class="mobile-menu-toggle" id="mobileMenuToggle">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
+                <a href="./" class="logo">Fremont Auto Works</a>
+                <a href="tel:510-490-8883" class="nav-call">Call</a>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-expanded="false" aria-controls="navMenu">Menu</button>
                 <ul class="nav-menu" id="navMenu">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="about.html" class="active">About</a></li>
-                    <li><a href="services.html">Services</a></li>
-                    <li><a href="testimonials.html">Testimonials</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                    <li><a href="hiring.html" class="nav-hiring">We're Hiring</a></li>
-                    <li><a href="tel:510-490-8883" class="nav-cta">Call Now</a></li>
+                    <li><a href="./">Home</a></li>
+                    <li><a href="about" class="active">About</a></li>
+                    <li><a href="services">Services</a></li>
+                    <li><a href="testimonials">Testimonials</a></li>
+                    <li><a href="contact">Contact</a></li>
+                    <li><a href="tel:510-490-8883" class="nav-cta">Call 510-490-8883</a></li>
                 </ul>
             </div>
         </div>
@@ -44,13 +38,13 @@
     </section>
 
     <!-- About Content -->
-    <section class="about-content">
+    <section class="section">
         <div class="container">
             <div class="about-grid">
                 <div class="about-text">
                     <h2>Nearly 30 Years of Excellence</h2>
-                    <p>Fremont Auto Works has provided Fremont and the surrounding areas with top-tier automotive services since 1995, establishing itself as a trusted pillar in the community for all automotive needs. Founded on a passion for cars and a commitment to customer satisfaction, our team of experienced professionals brings years of experience to ensure your vehicle performs at its best.</p>
-                    <p>We're not just about fixing cars; we're about fostering trust and building long-lasting relationships with our clients, ensuring your automotive needs are met with integrity and precision.</p>
+                        <p>Fremont Auto Works has provided Fremont and the surrounding areas with top-tier automotive services since 1995, establishing itself as a trusted pillar in the community for all automotive needs. Fremont Auto Works was founded on a passion for cars and a commitment to customer satisfaction.</p>
+                        <p>We're not just about fixing cars; we're about fostering trust and building long-lasting relationships with our clients, ensuring your automotive needs are met with integrity and precision.</p>
                 </div>
                 <div class="about-image">
                     30+
@@ -63,32 +57,48 @@
                 </div>
                 <div class="about-text">
                     <h2>Our Promise to You</h2>
-                    <p>We have struggled at times to be composed as a team just like any other small business. We are people, just like you and every customer that we serve. But the one thing you can be certain of is that we care, we listen, and we will deliver—not only as a business but as people.</p>
+                    <p>We have struggled at times to be composed as a team just like any other small business. We are people, just like you and every customer that we serve. But the one thing you can be certain of is that we care, we listen, and we will deliver&mdash;not only as a business but as people.</p>
                     <p>Our principle continues to remain the same with our objective never being compromised: to provide honest, quality automotive service that you can trust.</p>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <div class="section-header" style="margin-top: 4rem;">
+    <section class="section soft">
+        <div class="container">
+            <div class="section-header">
                 <h2>Our Core Values</h2>
                 <p>What drives us every day</p>
             </div>
-
-            <div class="values-grid">
-                <div class="value-card">
-                    <div class="feature-icon">01</div>
+            <div class="cards">
+                <div class="card">
+                    <div class="ico">01</div>
                     <h3>Integrity</h3>
                     <p>We believe in honest diagnostics and transparent pricing. You'll only pay for what your vehicle truly needs.</p>
                 </div>
-                <div class="value-card">
-                    <div class="feature-icon">02</div>
+                <div class="card">
+                    <div class="ico">02</div>
                     <h3>Excellence</h3>
-                    <p>Our experienced technicians are committed to delivering the highest quality workmanship on every repair.</p>
+                    <p>We are committed to delivering the highest quality workmanship on every repair.</p>
                 </div>
-                <div class="value-card">
-                    <div class="feature-icon">03</div>
+                <div class="card">
+                    <div class="ico">03</div>
                     <h3>Community</h3>
                     <p>As a family-run business, we treat every customer like part of our extended family.</p>
                 </div>
+            </div>
+            <div class="panel carfax">
+                <div>
+                    <img class="fox" src="https://images.carfax.com/image/1000257/Car-Fox_Looking-Left-cropped-med.png" alt="The CARFAX Car Fox">
+                    <small>Service partner</small>
+                    <h2>Partnered with CARFAX</h2>
+                    <p>Fremont Auto Works is a proud CARFAX partner. On request, the work we do on your vehicle can be reported to its CARFAX history, so the care you put into your car is on the record.</p>
+                </div>
+                <ul class="ticks">
+                    <li>Service records added to your vehicle's CARFAX history on request</li>
+                    <li>A documented maintenance history helps protect resale value</li>
+                    <li>One more reason to trust the work</li>
+                </ul>
             </div>
         </div>
     </section>
@@ -96,11 +106,13 @@
     <!-- CTA Section -->
     <section class="cta-section">
         <div class="container">
-            <h2>Experience the Fremont Auto Works Difference</h2>
-            <p>Join thousands of satisfied customers who trust us with their vehicles</p>
-            <div class="cta-buttons">
-                <a href="tel:510-490-8883" class="btn btn-primary">Call 510-490-8883</a>
-                <a href="contact.html" class="btn btn-secondary">Schedule Appointment</a>
+            <div class="cta-box">
+                <h2>Experience the Fremont Auto Works Difference</h2>
+                <p>Join thousands of satisfied customers who trust us with their vehicles</p>
+                <div class="cta-buttons">
+                    <a href="tel:510-490-8883" class="btn btn-primary">Call 510-490-8883</a>
+                    <a href="contact" class="btn btn-secondary">Schedule Appointment</a>
+                </div>
             </div>
         </div>
     </section>
@@ -112,16 +124,19 @@
                 <div class="footer-col">
                     <h3>Fremont Auto Works</h3>
                     <p>Trusted auto repair in Fremont since 1995. We care, we listen, and we deliver.</p>
+                    <div class="social-buttons">
+                        <a href="https://share.google/0EpR73FJRibhXTg6l" target="_blank" rel="noopener noreferrer" class="social-btn">Google Reviews</a>
+                        <a href="https://www.yelp.com/biz/fremont-auto-works-fremont" target="_blank" rel="noopener noreferrer" class="social-btn">Yelp Reviews</a>
+                    </div>
                 </div>
                 <div class="footer-col">
                     <h4>Quick Links</h4>
                     <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="about.html">About Us</a></li>
-                        <li><a href="services.html">Services</a></li>
-                        <li><a href="testimonials.html">Testimonials</a></li>
-                        <li><a href="contact.html">Contact</a></li>
-                        <li><a href="hiring.html">We're Hiring</a></li>
+                        <li><a href="./">Home</a></li>
+                        <li><a href="about">About Us</a></li>
+                        <li><a href="services">Services</a></li>
+                        <li><a href="testimonials">Testimonials</a></li>
+                        <li><a href="contact">Contact</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
@@ -142,7 +157,8 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2025 Fremont Auto Works. All rights reserved.</p>
+                <p>&copy; <span class="current-year">2025</span> Fremont Auto Works. All rights reserved.</p>
+                <p>Proud CARFAX partner</p>
             </div>
         </div>
     </footer>
