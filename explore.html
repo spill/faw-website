@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore a Car - Fremont Auto Works</title>
+    <meta name="description" content="Turn a 3D gas car or hybrid around, look inside it, and tap any part to see what it does and how it is looked after.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="car-viewer.css">
+    <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+    </script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="./" class="logo">Fremont Auto Works</a>
+                <a href="tel:510-490-8883" class="nav-call">Call</a>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-expanded="false" aria-controls="navMenu">Menu</button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="./">Home</a></li>
+                    <li><a href="about">About</a></li>
+                    <li><a href="services">Services</a></li>
+                    <li><a href="explore" class="active">Explore a Car</a></li>
+                    <li><a href="testimonials">Testimonials</a></li>
+                    <li><a href="contact">Contact</a></li>
+                    <li><a href="tel:510-490-8883" class="nav-cta">Call 510-490-8883</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Car explorer -->
+    <main class="xp">
+        <div class="xp-stage" id="xpStage">
+            <canvas id="xpCanvas" tabindex="0" aria-label="3D model of a car. Drag to rotate, scroll or pinch to zoom, and tap a part to learn about it."></canvas>
+            <div class="xp-loading" id="xpLoading">Loading the car&hellip;</div>
+            <div class="xp-top">
+                <div class="xp-modes" role="group" aria-label="View">
+                    <button data-mode="exterior" class="on" aria-pressed="true">Outside</button>
+                    <button data-mode="xray" aria-pressed="false">See inside</button>
+                </div>
+                <button class="xp-btn" id="xpHood" aria-pressed="false">Open hood</button>
+                <button class="xp-btn" id="xpReset">Reset</button>
+                <div class="xp-cars-row">
+                    <div class="xp-modes xp-cars" role="group" aria-label="Car">
+                        <button data-car="gas" class="on" aria-pressed="true">Gas car</button>
+                        <button data-car="hybrid" aria-pressed="false">Hybrid</button>
+                    </div>
+                </div>
+            </div>
+            <div class="xp-swatches" role="group" aria-label="Paint colour">
+                <button data-paint="#12357f" class="on" style="background:#12357f" aria-label="Blue"></button>
+                <button data-paint="#b9bec6" style="background:#b9bec6" aria-label="Silver"></button>
+                <button data-paint="#e9ebee" style="background:#e9ebee" aria-label="White"></button>
+                <button data-paint="#8f1414" style="background:#8f1414" aria-label="Red"></button>
+                <button data-paint="#15171a" style="background:#15171a" aria-label="Black"></button>
+            </div>
+            <div class="xp-hint" id="xpHint">Drag to rotate &middot; Scroll or pinch to zoom &middot; Tap a part</div>
+            <div class="xp-label" id="xpLabel" hidden></div>
+        </div>
+        <aside class="xp-panel" id="xpPanel" aria-live="polite"></aside>
+    </main>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-box">
+                <h2>Have a question about your car?</h2>
+                <p>Call us and we will talk it through.</p>
+                <div class="cta-buttons">
+                    <a href="tel:510-490-8883" class="btn btn-primary">Call 510-490-8883</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Fremont Auto Works</h3>
+                    <p>Trusted auto repair in Fremont since 1995. We care, we listen, and we deliver.</p>
+                    <div class="social-buttons">
+                        <a href="https://share.google/0EpR73FJRibhXTg6l" target="_blank" rel="noopener noreferrer" class="social-btn">Google Reviews</a>
+                        <a href="https://www.yelp.com/biz/fremont-auto-works-fremont" target="_blank" rel="noopener noreferrer" class="social-btn">Yelp Reviews</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="./">Home</a></li>
+                        <li><a href="about">About Us</a></li>
+                        <li><a href="services">Services</a></li>
+                        <li><a href="explore">Explore a Car</a></li>
+                        <li><a href="testimonials">Testimonials</a></li>
+                        <li><a href="contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Hours</h4>
+                    <ul>
+                        <li>Monday - Friday: 8:00 AM - 6:00 PM</li>
+                        <li>Saturday: Closed</li>
+                        <li>Sunday: Closed</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>43203 Osgood Rd<br>Fremont, CA 94539</li>
+                        <li><a href="tel:510-490-8883">510-490-8883</a></li>
+                        <li><a href="mailto:fremontautoworks@yahoo.com">fremontautoworks@yahoo.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span class="current-year">2025</span> Fremont Auto Works. All rights reserved.</p>
+                <p>Proud CARFAX partner</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script type="module" src="car-viewer.js"></script>
+</body>
+</html>
